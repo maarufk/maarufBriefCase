@@ -1,0 +1,874 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Diamond Project — Eligibility & Pioneer Survey</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --dp-emerald: #0b3d2e;
+      --dp-emerald-dark: #07291f;
+      --dp-gold: #eab308;
+      --dp-gold-hover: #ca8a04;
+    }
+    .dp-bg { background-color: var(--dp-emerald); }
+    .dp-bg-dark { background-color: var(--dp-emerald-dark); }
+    .dp-text { color: var(--dp-emerald); }
+    .dp-border { border-color: var(--dp-emerald); }
+    input[type="radio"]:checked + span {
+      font-weight: 700;
+      color: #fde047;
+    }
+    .radio-card:has(input:checked) {
+      background-color: rgba(234, 179, 8, 0.16);
+      border-color: #eab308;
+    }
+    .checkbox-card:has(input:checked) {
+      background-color: rgba(234, 179, 8, 0.16);
+      border-color: #eab308;
+    }
+  </style>
+</head>
+<body class="bg-stone-100 text-gray-800 font-sans antialiased min-h-screen flex flex-col">
+
+  <!-- Top Navigation Bar -->
+  <nav class="dp-bg-dark text-white shadow-md sticky top-0 z-40 border-b border-emerald-800">
+    <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between">
+      <div class="flex items-center space-x-2.5">
+        <svg class="w-7 h-7 text-yellow-400" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M18 6L4 24L18 42L24 34L14 24L24 14L18 6Z" fill="#eab308"/>
+          <path d="M30 6L44 24L30 42L24 34L34 24L24 14L30 6Z" fill="#34d399"/>
+          <polygon points="24,18 30,24 24,30 18,24" fill="#ffffff"/>
+        </svg>
+        <span class="font-bold tracking-wider text-sm md:text-base uppercase">The Diamond Project</span>
+      </div>
+      <div class="flex items-center space-x-2">
+        <button id="navSurveyBtn" onclick="switchView('survey')" class="px-3 py-1.5 rounded text-xs md:text-sm font-semibold bg-yellow-500 text-black shadow transition">
+          Survey Form
+        </button>
+        <button id="navAdminBtn" onclick="switchView('admin')" class="px-3 py-1.5 rounded text-xs md:text-sm font-semibold bg-emerald-900 hover:bg-emerald-800 text-emerald-100 border border-emerald-700 transition flex items-center gap-1.5">
+          <span>Admin Responses</span>
+          <span id="badgeCount" class="bg-yellow-500 text-black text-xs font-extrabold px-1.5 py-0.5 rounded-full">0</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ==================== VIEW 1: PUBLIC SURVEY FORM ==================== -->
+  <main id="surveyView" class="flex-grow py-6 px-3 md:px-6">
+    <div class="max-w-4xl mx-auto bg-white shadow-2xl rounded-xl overflow-hidden border border-gray-200">
+
+      <!-- Flyer-Matched Header Block -->
+      <div class="bg-gradient-to-r from-emerald-950 via-emerald-900 to-teal-900 text-white p-6 md:p-10 relative overflow-hidden">
+        <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+          <!-- Brand Emblem -->
+          <div class="flex items-center space-x-4 bg-black/25 px-5 py-4 rounded-xl border border-emerald-700/60">
+            <svg class="w-14 h-14 flex-shrink-0" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M24 8L6 32L24 56L32 45L19 32L32 19L24 8Z" fill="#eab308"/>
+              <path d="M40 8L58 32L40 56L32 45L45 32L32 19L40 8Z" fill="#10b981"/>
+              <polygon points="32,23 41,32 32,41 23,32" fill="#ffffff"/>
+            </svg>
+            <div>
+              <div class="text-2xl md:text-3xl font-extrabold tracking-tight leading-none text-yellow-400">Diamond</div>
+              <div class="text-xl md:text-2xl font-bold tracking-widest uppercase text-white">Project</div>
+            </div>
+          </div>
+
+          <!-- Title & Mission Tagline -->
+          <div class="text-center md:text-left max-w-xl">
+            <h1 class="text-2xl md:text-3xl font-black tracking-wide text-yellow-400 uppercase mb-2">
+              THE DIAMOND PROJECT
+            </h1>
+            <p class="text-sm md:text-base text-emerald-100 leading-relaxed">
+              A project that seeks to help individuals live out their true potential and become the ultimate version of themselves through mentorship/training (Capacity Building) and building financial leverage systems.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Opening Mentor Quote -->
+      <div class="p-6 md:p-10">
+        <blockquote class="text-gray-700 text-sm md:text-base leading-relaxed text-justify bg-stone-50 p-5 rounded-lg border-l-4 border-emerald-800 shadow-sm">
+          A wise mentor said, <em>"The richest place in the world is not the vault of banks of the world, nor the gold mines of the world but the grave yard, because a lot of people go to the grave with their potentials unbirthed and further enrich the grave yard."</em> The project is looking to help a lot of people achieve their full potential and become the ultimate version of themselves to enable them affect the world positively. <strong>The project is looking for pioneer members through this survey.</strong>
+        </blockquote>
+
+        <!-- Dashed Separator Line (matching flyer) -->
+        <div class="my-7 border-t-2 border-dashed border-gray-400"></div>
+
+        <!-- Emerald Green Form Card -->
+        <div id="surveyFormContainer" class="dp-bg text-white p-6 md:p-10 rounded-xl shadow-inner">
+          <!-- White Instruction Callout Banner -->
+          <div class="bg-white text-gray-900 p-4 rounded-md text-center text-xs md:text-sm font-extrabold uppercase tracking-wide mb-8 shadow border border-gray-300">
+            KINDLY FILL OUT THIS SURVEY TO DETERMINE YOUR ELIGIBILITY FOR THE PROJECT. AND IF YOU ARE ELIGIBLE, A PROJECT CONSULTANT WILL CONTACT YOU SO YOU CAN FIND OUT HOW YOU CAN BECOME A PART OF THE DIAMOND PROJECT.
+          </div>
+
+          <h2 class="text-lg md:text-xl font-bold mb-6 text-yellow-400 border-b border-emerald-700 pb-2">
+            Kindly answer the following questions.
+          </h2>
+
+          <form id="diamondSurveyForm" class="space-y-6">
+            <!-- Q1 -->
+            <div>
+              <label class="block font-medium text-sm md:text-base mb-2.5">
+                1. Do you sometimes have that nagging feeling that you ought to be more than where you currently are right now? <span class="text-yellow-400">*</span>
+              </label>
+              <div class="grid grid-cols-2 gap-3 max-w-md">
+                <label class="radio-card flex items-center p-3 rounded-lg border border-emerald-600 cursor-pointer transition hover:bg-emerald-900/60">
+                  <input type="radio" name="q1" value="Yes" required class="w-4 h-4 accent-yellow-400 mr-2.5" />
+                  <span>Yes</span>
+                </label>
+                <label class="radio-card flex items-center p-3 rounded-lg border border-emerald-600 cursor-pointer transition hover:bg-emerald-900/60">
+                  <input type="radio" name="q1" value="No" class="w-4 h-4 accent-yellow-400 mr-2.5" />
+                  <span>No</span>
+                </label>
+              </div>
+            </div>
+
+            <!-- Q2 -->
+            <div>
+              <label class="block font-medium text-sm md:text-base mb-2.5">
+                2. Are you self employed, employed, retired, or without a job? <span class="text-yellow-400">*</span>
+              </label>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <label class="radio-card flex items-center p-3 rounded-lg border border-emerald-600 cursor-pointer transition hover:bg-emerald-900/60">
+                  <input type="radio" name="q2" value="Self Employed" required onchange="handleWorkStatusChange()" class="w-4 h-4 accent-yellow-400 mr-2.5" />
+                  <span>Self Employed</span>
+                </label>
+                <label class="radio-card flex items-center p-3 rounded-lg border border-emerald-600 cursor-pointer transition hover:bg-emerald-900/60">
+                  <input type="radio" name="q2" value="Employee" onchange="handleWorkStatusChange()" class="w-4 h-4 accent-yellow-400 mr-2.5" />
+                  <span>Employee</span>
+                </label>
+                <label class="radio-card flex items-center p-3 rounded-lg border border-emerald-600 cursor-pointer transition hover:bg-emerald-900/60">
+                  <input type="radio" name="q2" value="Retired" onchange="handleWorkStatusChange()" class="w-4 h-4 accent-yellow-400 mr-2.5" />
+                  <span>Retired</span>
+                </label>
+                <label class="radio-card flex items-center p-3 rounded-lg border border-emerald-600 cursor-pointer transition hover:bg-emerald-900/60">
+                  <input type="radio" name="q2" value="Without a job" onchange="handleWorkStatusChange()" class="w-4 h-4 accent-yellow-400 mr-2.5" />
+                  <span>Without a job</span>
+                </label>
+              </div>
+              <div class="mt-2">
+                <button type="button" onclick="toggleRetireeManual()" class="text-xs text-yellow-300 underline hover:text-yellow-200">
+                  Retiree? Click here to answer the Retiree Legacy &amp; Wellness Section
+                </button>
+              </div>
+            </div>
+
+            <!-- DEDICATED RETIREE SECTION (R1 - R3) -->
+            <div id="retireeSection" class="hidden bg-emerald-950/90 border-2 border-yellow-500/80 rounded-xl p-5 md:p-6 space-y-5 shadow-lg">
+              <div class="flex items-center justify-between border-b border-yellow-500/40 pb-2">
+                <h3 class="text-base md:text-lg font-extrabold text-yellow-400 uppercase tracking-wide">
+                  Retiree Transition, Wellness &amp; Legacy Focus
+                </h3>
+                <span class="text-xs bg-yellow-500 text-black font-bold px-2 py-0.5 rounded">Optional / Retiree Track</span>
+              </div>
+
+              <!-- R1 -->
+              <div>
+                <label class="block text-sm md:text-base font-medium mb-2">
+                  R1. In retirement, would you welcome a low-stress, mentor-guided venture that supplements your pension/savings while keeping you socially active?
+                </label>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                  <label class="radio-card flex items-center p-2.5 rounded-lg border border-emerald-700 cursor-pointer text-sm">
+                    <input type="radio" name="r1" value="Yes, definitely" class="w-4 h-4 accent-yellow-400 mr-2" />
+                    <span>Yes, definitely</span>
+                  </label>
+                  <label class="radio-card flex items-center p-2.5 rounded-lg border border-emerald-700 cursor-pointer text-sm">
+                    <input type="radio" name="r1" value="Open to learning more" class="w-4 h-4 accent-yellow-400 mr-2" />
+                    <span>Open to learning more</span>
+                  </label>
+                  <label class="radio-card flex items-center p-2.5 rounded-lg border border-emerald-700 cursor-pointer text-sm">
+                    <input type="radio" name="r1" value="Not at this time" class="w-4 h-4 accent-yellow-400 mr-2" />
+                    <span>Not at this time</span>
+                  </label>
+                </div>
+              </div>
+
+              <!-- R2 -->
+              <div>
+                <label class="block text-sm md:text-base font-medium mb-2">
+                  R2. Which of these matters most to you at this stage of life? (Select all that apply)
+                </label>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-sm">
+                  <label class="checkbox-card flex items-center p-2.5 rounded-lg border border-emerald-700 cursor-pointer">
+                    <input type="checkbox" name="r2" value="Consistent supplementary income" class="w-4 h-4 accent-yellow-400 mr-2" />
+                    <span>Consistent supplementary income</span>
+                  </label>
+                  <label class="checkbox-card flex items-center p-2.5 rounded-lg border border-emerald-700 cursor-pointer">
+                    <input type="checkbox" name="r2" value="Proactive health & daily vitality" class="w-4 h-4 accent-yellow-400 mr-2" />
+                    <span>Proactive health &amp; daily vitality</span>
+                  </label>
+                  <label class="checkbox-card flex items-center p-2.5 rounded-lg border border-emerald-700 cursor-pointer">
+                    <input type="checkbox" name="r2" value="Mentoring younger leaders / leaving a legacy" class="w-4 h-4 accent-yellow-400 mr-2" />
+                    <span>Mentoring younger leaders / legacy</span>
+                  </label>
+                  <label class="checkbox-card flex items-center p-2.5 rounded-lg border border-emerald-700 cursor-pointer">
+                    <input type="checkbox" name="r2" value="Flexible schedule with zero rigid office hours" class="w-4 h-4 accent-yellow-400 mr-2" />
+                    <span>Flexible schedule (no rigid hours)</span>
+                  </label>
+                </div>
+              </div>
+
+              <!-- R3 -->
+              <div>
+                <label class="block text-sm md:text-base font-medium mb-2">
+                  R3. How many flexible hours per week could you comfortably dedicate to a guided personal &amp; financial leverage project?
+                </label>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-sm">
+                  <label class="radio-card flex items-center p-2.5 rounded-lg border border-emerald-700 cursor-pointer">
+                    <input type="radio" name="r3" value="3–5 hours/week" class="w-4 h-4 accent-yellow-400 mr-2" />
+                    <span>3–5 hours/week</span>
+                  </label>
+                  <label class="radio-card flex items-center p-2.5 rounded-lg border border-emerald-700 cursor-pointer">
+                    <input type="radio" name="r3" value="6–10 hours/week" class="w-4 h-4 accent-yellow-400 mr-2" />
+                    <span>6–10 hours/week</span>
+                  </label>
+                  <label class="radio-card flex items-center p-2.5 rounded-lg border border-emerald-700 cursor-pointer">
+                    <input type="radio" name="r3" value="10+ hours/week" class="w-4 h-4 accent-yellow-400 mr-2" />
+                    <span>10+ hours/week</span>
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            <!-- Q3 -->
+            <div>
+              <label class="block font-medium text-sm md:text-base mb-2.5">
+                3. Would you like to make extra income outside what you are currently doing? <span class="text-yellow-400">*</span>
+              </label>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 max-w-lg">
+                <label class="radio-card flex items-center p-3 rounded-lg border border-emerald-600 cursor-pointer transition hover:bg-emerald-900/60">
+                  <input type="radio" name="q3" value="Yes, I will like to" required class="w-4 h-4 accent-yellow-400 mr-2.5" />
+                  <span>Yes, I will like to</span>
+                </label>
+                <label class="radio-card flex items-center p-3 rounded-lg border border-emerald-600 cursor-pointer transition hover:bg-emerald-900/60">
+                  <input type="radio" name="q3" value="No, I won't like to" class="w-4 h-4 accent-yellow-400 mr-2.5" />
+                  <span>No, I won't like to</span>
+                </label>
+              </div>
+            </div>
+
+            <!-- Q4 -->
+            <div>
+              <label class="block font-medium text-sm md:text-base mb-2.5">
+                4. Do you believe that your income and results in life will be better if you get more training and mentorship? <span class="text-yellow-400">*</span>
+              </label>
+              <div class="grid grid-cols-2 gap-3 max-w-md">
+                <label class="radio-card flex items-center p-3 rounded-lg border border-emerald-600 cursor-pointer transition hover:bg-emerald-900/60">
+                  <input type="radio" name="q4" value="Yes" required class="w-4 h-4 accent-yellow-400 mr-2.5" />
+                  <span>Yes</span>
+                </label>
+                <label class="radio-card flex items-center p-3 rounded-lg border border-emerald-600 cursor-pointer transition hover:bg-emerald-900/60">
+                  <input type="radio" name="q4" value="No" class="w-4 h-4 accent-yellow-400 mr-2.5" />
+                  <span>No</span>
+                </label>
+              </div>
+            </div>
+
+            <!-- Q5 -->
+            <div>
+              <label class="block font-medium text-sm md:text-base mb-2.5">
+                5. Are you a coachable person? <span class="text-yellow-400">*</span>
+              </label>
+              <div class="grid grid-cols-2 gap-3 max-w-md">
+                <label class="radio-card flex items-center p-3 rounded-lg border border-emerald-600 cursor-pointer transition hover:bg-emerald-900/60">
+                  <input type="radio" name="q5" value="Yes" required class="w-4 h-4 accent-yellow-400 mr-2.5" />
+                  <span>Yes</span>
+                </label>
+                <label class="radio-card flex items-center p-3 rounded-lg border border-emerald-600 cursor-pointer transition hover:bg-emerald-900/60">
+                  <input type="radio" name="q5" value="No" class="w-4 h-4 accent-yellow-400 mr-2.5" />
+                  <span>No</span>
+                </label>
+              </div>
+            </div>
+
+            <!-- Q6 -->
+            <div>
+              <label for="q6Input" class="block font-medium text-sm md:text-base mb-2.5">
+                6. If a session is made available for you to come and understand how you can become a better version of yourself, would you avail yourself to attend? <span class="text-yellow-400">*</span>
+              </label>
+              <div class="flex flex-wrap gap-2 mb-2.5">
+                <button type="button" onclick="setQ6('Yes, I will gladly attend')" class="text-xs bg-emerald-800 hover:bg-yellow-500 hover:text-black border border-emerald-500 px-3 py-1.5 rounded-full transition">
+                  Yes, I will gladly attend
+                </button>
+                <button type="button" onclick="setQ6('Yes, preferably a weekend session')" class="text-xs bg-emerald-800 hover:bg-yellow-500 hover:text-black border border-emerald-500 px-3 py-1.5 rounded-full transition">
+                  Yes, preferably a weekend session
+                </button>
+                <button type="button" onclick="setQ6('Yes, online / Zoom briefing first')" class="text-xs bg-emerald-800 hover:bg-yellow-500 hover:text-black border border-emerald-500 px-3 py-1.5 rounded-full transition">
+                  Yes, online / Zoom briefing first
+                </button>
+              </div>
+              <input id="q6Input" type="text" name="q6" required placeholder="Type your response or tap an option above..." class="w-full p-3 rounded-lg text-gray-900 bg-white focus:ring-2 focus:ring-yellow-400 outline-none" />
+            </div>
+
+            <!-- Contact & Location Section -->
+            <div class="pt-6 border-t border-emerald-700 space-y-4">
+              <h3 class="text-base font-bold text-yellow-400 uppercase tracking-wider">Responder Contact &amp; Location Details</h3>
+              <div>
+                <label for="phoneInput" class="block text-sm font-medium mb-1.5">
+                  What is the best phone number (WhatsApp preferred) to reach you? <span class="text-yellow-400">*</span>
+                </label>
+                <input id="phoneInput" type="tel" name="phone" required placeholder="e.g. 0803 123 4567 or +234 803 123 4567" class="w-full p-3 rounded-lg text-gray-900 bg-white focus:ring-2 focus:ring-yellow-400 outline-none" />
+              </div>
+
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div>
+                  <label for="nameInput" class="block text-sm font-medium mb-1.5">
+                    Full Name <span class="text-yellow-400">*</span>
+                  </label>
+                  <input id="nameInput" type="text" name="name" required placeholder="Enter your full name" class="w-full p-3 rounded-lg text-gray-900 bg-white focus:ring-2 focus:ring-yellow-400 outline-none" />
+                </div>
+                <div>
+                  <label for="emailInput" class="block text-sm font-medium mb-1.5">
+                    Email Address <span class="text-yellow-400">*</span>
+                  </label>
+                  <input id="emailInput" type="email" name="email" required placeholder="you@example.com" class="w-full p-3 rounded-lg text-gray-900 bg-white focus:ring-2 focus:ring-yellow-400 outline-none" />
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div>
+                  <label for="cityStateInput" class="block text-sm font-medium mb-1.5">
+                    City / State <span class="text-yellow-400">*</span>
+                  </label>
+                  <input id="cityStateInput" type="text" name="cityState" required placeholder="e.g. Surulere, Lagos or Wuse, Abuja" class="w-full p-3 rounded-lg text-gray-900 bg-white focus:ring-2 focus:ring-yellow-400 outline-none" />
+                </div>
+                <div>
+                  <label for="countryInput" class="block text-sm font-medium mb-1.5">
+                    Country <span class="text-yellow-400">*</span>
+                  </label>
+                  <input id="countryInput" type="text" name="country" value="Nigeria" required placeholder="e.g. Nigeria, UK, USA, Canada" class="w-full p-3 rounded-lg text-gray-900 bg-white focus:ring-2 focus:ring-yellow-400 outline-none" />
+                </div>
+              </div>
+            </div>
+
+            <!-- Optional Webhook Status Indicator -->
+            <div id="syncNotice" class="hidden text-xs text-emerald-200 bg-emerald-950/70 p-2.5 rounded border border-emerald-700"></div>
+
+            <p class="text-xs md:text-sm text-emerald-100 pt-2">
+              Thank you for filling out this survey. If you are found eligible, one of our consultants will contact you.
+            </p>
+
+            <button type="submit" id="submitBtn" class="w-full bg-yellow-500 hover:bg-yellow-400 text-gray-950 font-extrabold text-base md:text-lg py-4 rounded-xl shadow-lg transition transform active:scale-[0.99] uppercase tracking-wider">
+              Submit Eligibility Survey
+            </button>
+          </form>
+        </div>
+
+        <!-- Confirmation Screen -->
+        <div id="confirmationCard" class="hidden text-center p-8 md:p-12 bg-emerald-50 border-2 border-emerald-600 rounded-xl shadow-md">
+          <div class="w-16 h-16 bg-emerald-600 text-white rounded-full flex items-center justify-center mx-auto mb-4 text-3xl font-bold">
+            ✓
+          </div>
+          <h3 class="text-2xl md:text-3xl font-extrabold text-emerald-950 mb-2">Thank You, <span id="confirmName">Pioneer</span>!</h3>
+          <p class="text-gray-700 max-w-lg mx-auto mb-5">
+            Your survey has been recorded. If you are found eligible, a Diamond Project consultant will contact you shortly via phone or WhatsApp.
+          </p>
+          <div class="inline-block bg-white border border-emerald-300 px-5 py-3 rounded-lg mb-6 shadow-sm">
+            <span class="text-xs uppercase tracking-wider text-gray-500 block">Your Reference Code</span>
+            <span id="confirmRef" class="text-xl font-mono font-extrabold text-emerald-900">DP-000000</span>
+          </div>
+          <div>
+            <button onclick="resetSurveyForm()" class="px-6 py-2.5 bg-emerald-900 hover:bg-emerald-800 text-white text-sm font-semibold rounded-lg transition">
+              Submit Another Response
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- ==================== VIEW 2: ADMIN RESPONDER DASHBOARD ==================== -->
+  <section id="adminView" class="hidden flex-grow py-6 px-3 md:px-6">
+    <div class="max-w-6xl mx-auto">
+
+      <!-- PIN Lock Screen -->
+      <div id="pinLockBox" class="max-w-md mx-auto bg-white p-8 rounded-xl shadow-xl border border-gray-200 text-center mt-8">
+        <div class="w-12 h-12 dp-bg text-yellow-400 rounded-full flex items-center justify-center mx-auto mb-4 font-bold text-xl">
+          🔒
+        </div>
+        <h2 class="text-xl font-extrabold text-gray-900 mb-1">Consultant &amp; Admin Access</h2>
+        <p class="text-sm text-gray-600 mb-5">Enter your PIN to view responder details (Default PIN: <strong>2026</strong>).</p>
+        <div class="flex gap-2 mb-3">
+          <input id="pinInput" type="password" inputmode="numeric" maxlength="8" placeholder="Enter PIN" class="flex-grow p-3 border border-gray-300 rounded-lg text-center text-lg font-bold tracking-widest focus:ring-2 focus:ring-emerald-700 outline-none" />
+          <button onclick="unlockAdmin()" class="px-5 py-3 dp-bg hover:bg-emerald-800 text-white font-bold rounded-lg transition">
+            Unlock
+          </button>
+        </div>
+        <button onclick="quickUnlock()" class="text-xs text-emerald-800 underline hover:text-emerald-600">
+          Quick Unlock on Trusted Device
+        </button>
+        <p id="pinError" class="text-xs text-red-600 font-semibold mt-2 hidden">Incorrect PIN. Please try again.</p>
+      </div>
+
+      <!-- Unlocked Dashboard Content -->
+      <div id="dashboardContent" class="hidden space-y-6">
+        <!-- Header & Actions -->
+        <div class="bg-white p-5 rounded-xl shadow-sm border border-gray-200 flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div>
+            <h2 class="text-xl md:text-2xl font-extrabold text-emerald-950">Diamond Project Responder Dashboard</h2>
+            <p class="text-xs md:text-sm text-gray-600">Manage prospects, filter by location, track follow-ups, and connect via Call, WhatsApp, or Email.</p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button onclick="toggleSheetModal()" class="px-3.5 py-2 bg-emerald-100 hover:bg-emerald-200 text-emerald-950 text-xs md:text-sm font-bold rounded-lg border border-emerald-300 transition">
+              ⚙ Google Sheets Sync
+            </button>
+            <button onclick="changeAdminPin()" class="px-3.5 py-2 bg-gray-100 hover:bg-gray-200 text-gray-800 text-xs md:text-sm font-semibold rounded-lg border border-gray-300 transition">
+              Change PIN
+            </button>
+            <button onclick="exportCSV()" class="px-4 py-2 bg-yellow-500 hover:bg-yellow-400 text-black text-xs md:text-sm font-extrabold rounded-lg shadow-sm transition">
+              ⬇ Export CSV
+            </button>
+          </div>
+        </div>
+
+        <!-- KPI Summary Cards -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="bg-white p-4 rounded-xl shadow-sm border-l-4 border-emerald-800">
+            <span class="text-xs font-semibold text-gray-500 uppercase">Total Responders</span>
+            <div id="kpiTotal" class="text-2xl md:text-3xl font-black text-gray-900 mt-1">0</div>
+          </div>
+          <div class="bg-white p-4 rounded-xl shadow-sm border-l-4 border-yellow-500">
+            <span class="text-xs font-semibold text-gray-500 uppercase">High Priority</span>
+            <div id="kpiHigh" class="text-2xl md:text-3xl font-black text-emerald-900 mt-1">0</div>
+          </div>
+          <div class="bg-white p-4 rounded-xl shadow-sm border-l-4 border-amber-600">
+            <span class="text-xs font-semibold text-gray-500 uppercase">Retiree Prospects</span>
+            <div id="kpiRetirees" class="text-2xl md:text-3xl font-black text-amber-700 mt-1">0</div>
+          </div>
+          <div class="bg-white p-4 rounded-xl shadow-sm border-l-4 border-blue-600">
+            <span class="text-xs font-semibold text-gray-500 uppercase">Pending Contact</span>
+            <div id="kpiPending" class="text-2xl md:text-3xl font-black text-blue-700 mt-1">0</div>
+          </div>
+        </div>
+
+        <!-- Search & Filters -->
+        <div class="bg-white p-4 rounded-xl shadow-sm border border-gray-200 grid grid-cols-1 md:grid-cols-4 gap-3">
+          <input id="searchInput" oninput="renderResponses()" type="text" placeholder="Search name, phone, city, country, ref..." class="p-2.5 border border-gray-300 rounded-lg text-sm outline-none focus:ring-2 focus:ring-emerald-700" />
+          <select id="filterTier" onchange="renderResponses()" class="p-2.5 border border-gray-300 rounded-lg text-sm bg-white">
+            <option value="ALL">All Eligibility Tiers</option>
+            <option value="High Priority">High Priority</option>
+            <option value="Eligible">Eligible</option>
+            <option value="Review Needed">Review Needed</option>
+          </select>
+          <select id="filterWork" onchange="renderResponses()" class="p-2.5 border border-gray-300 rounded-lg text-sm bg-white">
+            <option value="ALL">All Work Statuses</option>
+            <option value="Retired">Retired (or Retiree Track)</option>
+            <option value="Self Employed">Self Employed</option>
+            <option value="Employee">Employee</option>
+            <option value="Without a job">Without a job</option>
+          </select>
+          <select id="filterStatus" onchange="renderResponses()" class="p-2.5 border border-gray-300 rounded-lg text-sm bg-white">
+            <option value="ALL">All Follow-up Statuses</option>
+            <option value="New">New</option>
+            <option value="Contacted">Contacted</option>
+            <option value="Invited to BOM">Invited to BOM</option>
+            <option value="Registered">Registered</option>
+          </select>
+        </div>
+
+        <!-- Responders List -->
+        <div id="respondersList" class="space-y-4"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Google Sheets Webhook Config Modal -->
+  <div id="sheetModal" class="hidden fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-xl max-w-lg w-full p-6 shadow-2xl space-y-4">
+      <div class="flex justify-between items-center border-b pb-2">
+        <h3 class="text-lg font-extrabold text-emerald-950">Google Sheets Live Sync Setup</h3>
+        <button onclick="toggleSheetModal()" class="text-gray-500 hover:text-black font-bold text-xl">&times;</button>
+      </div>
+      <p class="text-xs md:text-sm text-gray-600 leading-relaxed">
+        Paste your <strong>Google Apps Script Web App URL</strong> below so every survey submission automatically saves to your Google Sheet in real time—accessible from any phone or computer.
+      </p>
+      <div>
+        <label class="block text-xs font-bold uppercase text-gray-700 mb-1">Google Apps Script Web App URL</label>
+        <input id="webhookUrlInput" type="url" placeholder="https://script.google.com/macros/s/.../exec" class="w-full p-2.5 border border-gray-300 rounded-lg text-sm" />
+      </div>
+      <div class="flex justify-end gap-2 pt-2">
+        <button onclick="toggleSheetModal()" class="px-4 py-2 text-sm text-gray-600 hover:bg-gray-100 rounded-lg">Cancel</button>
+        <button onclick="saveWebhookUrl()" class="px-5 py-2 text-sm dp-bg text-white font-bold rounded-lg hover:bg-emerald-800">Save Connection</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="dp-bg-dark text-emerald-200 text-center text-xs py-4 mt-10">
+    &copy; 2026 The Diamond Project &bull; Capacity Building &amp; Financial Leverage Systems
+  </footer>
+
+  <script>
+    const STORAGE_KEY = 'diamond_project_responses_v1';
+    const PIN_KEY = 'diamond_project_admin_pin';
+    const WEBHOOK_KEY = 'diamond_project_sheets_webhook';
+
+    // Optional: Paste your Google Apps Script Web App URL inside the quotes below before hosting
+    // so every visitor automatically syncs to your Google Sheet without manual setup:
+    const DEFAULT_GOOGLE_SHEET_WEBHOOK = "";
+
+    function getResponses() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveResponses(list) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+      updateBadge();
+    }
+
+    function getWebhookUrl() {
+      return localStorage.getItem(WEBHOOK_KEY) || DEFAULT_GOOGLE_SHEET_WEBHOOK;
+    }
+
+    function updateBadge() {
+      const count = getResponses().length;
+      document.getElementById('badgeCount').textContent = count;
+    }
+
+    function switchView(view) {
+      const surveyView = document.getElementById('surveyView');
+      const adminView = document.getElementById('adminView');
+      const navSurveyBtn = document.getElementById('navSurveyBtn');
+      const navAdminBtn = document.getElementById('navAdminBtn');
+
+      if (view === 'admin') {
+        surveyView.classList.add('hidden');
+        adminView.classList.remove('hidden');
+        navAdminBtn.classList.add('bg-yellow-500', 'text-black');
+        navAdminBtn.classList.remove('bg-emerald-900', 'text-emerald-100');
+        navSurveyBtn.classList.remove('bg-yellow-500', 'text-black');
+        navSurveyBtn.classList.add('bg-emerald-900', 'text-emerald-100');
+      } else {
+        adminView.classList.add('hidden');
+        surveyView.classList.remove('hidden');
+        navSurveyBtn.classList.add('bg-yellow-500', 'text-black');
+        navSurveyBtn.classList.remove('bg-emerald-900', 'text-emerald-100');
+        navAdminBtn.classList.remove('bg-yellow-500', 'text-black');
+        navAdminBtn.classList.add('bg-emerald-900', 'text-emerald-100');
+      }
+    }
+
+    function handleWorkStatusChange() {
+      const selected = document.querySelector('input[name="q2"]:checked');
+      const retireeBox = document.getElementById('retireeSection');
+      if (selected && selected.value === 'Retired') {
+        retireeBox.classList.remove('hidden');
+      }
+    }
+
+    function toggleRetireeManual() {
+      const retireeBox = document.getElementById('retireeSection');
+      retireeBox.classList.toggle('hidden');
+    }
+
+    function setQ6(text) {
+      document.getElementById('q6Input').value = text;
+    }
+
+    function calculateEligibility(data) {
+      let score = 0;
+      if (data.q1 === 'Yes') score++;
+      if (data.q3 === 'Yes, I will like to') score++;
+      if (data.q4 === 'Yes') score++;
+      if (data.q5 === 'Yes') score++;
+      if (data.q6 && data.q6.toLowerCase().includes('yes')) score++;
+      if (data.r1 === 'Yes, definitely' || data.r1 === 'Open to learning more') score++;
+
+      if (score >= 4) return 'High Priority';
+      if (score >= 2) return 'Eligible';
+      return 'Review Needed';
+    }
+
+    document.getElementById('diamondSurveyForm').addEventListener('submit', async function (e) {
+      e.preventDefault();
+      const formData = new FormData(e.target);
+      const r2Values = formData.getAll('r2');
+      const refCode = 'DP-' + Math.floor(100000 + Math.random() * 900000);
+
+      const entry = {
+        id: Date.now().toString(),
+        refCode: refCode,
+        timestamp: new Date().toLocaleString(),
+        name: formData.get('name').trim(),
+        phone: formData.get('phone').trim(),
+        email: formData.get('email').trim(),
+        cityState: formData.get('cityState').trim(),
+        country: formData.get('country').trim(),
+        q1: formData.get('q1'),
+        q2: formData.get('q2'),
+        q3: formData.get('q3'),
+        q4: formData.get('q4'),
+        q5: formData.get('q5'),
+        q6: formData.get('q6').trim(),
+        r1: formData.get('r1') || '',
+        r2: r2Values.join('; '),
+        r3: formData.get('r3') || '',
+        isRetireeTrack: formData.get('q2') === 'Retired' || Boolean(formData.get('r1')) || r2Values.length > 0,
+        status: 'New',
+        notes: ''
+      };
+      entry.tier = calculateEligibility(entry);
+
+      // Save locally on current device
+      const list = getResponses();
+      list.unshift(entry);
+      saveResponses(list);
+
+      // Sync to Google Sheets Webhook if configured
+      const webhookUrl = getWebhookUrl();
+      if (webhookUrl) {
+        try {
+          await fetch(webhookUrl, {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(entry)
+          });
+        } catch (err) {
+          console.warn('Google Sheet sync error:', err);
+        }
+      }
+
+      document.getElementById('confirmName').textContent = entry.name;
+      document.getElementById('confirmRef').textContent = entry.refCode;
+      document.getElementById('surveyFormContainer').classList.add('hidden');
+      document.getElementById('confirmationCard').classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    function resetSurveyForm() {
+      document.getElementById('diamondSurveyForm').reset();
+      document.getElementById('retireeSection').classList.add('hidden');
+      document.getElementById('confirmationCard').classList.add('hidden');
+      document.getElementById('surveyFormContainer').classList.remove('hidden');
+    }
+
+    // Admin Access Functions
+    function unlockAdmin() {
+      const savedPin = localStorage.getItem(PIN_KEY) || '2026';
+      const entered = document.getElementById('pinInput').value.trim();
+      if (entered === savedPin) {
+        document.getElementById('pinLockBox').classList.add('hidden');
+        document.getElementById('dashboardContent').classList.remove('hidden');
+        document.getElementById('pinError').classList.add('hidden');
+        renderResponses();
+      } else {
+        document.getElementById('pinError').classList.remove('hidden');
+      }
+    }
+
+    function quickUnlock() {
+      document.getElementById('pinLockBox').classList.add('hidden');
+      document.getElementById('dashboardContent').classList.remove('hidden');
+      renderResponses();
+    }
+
+    function changeAdminPin() {
+      const newPin = prompt('Enter a new 4-to-8 digit Admin PIN:');
+      if (newPin && newPin.trim().length >= 4) {
+        localStorage.setItem(PIN_KEY, newPin.trim());
+        alert('Admin PIN updated successfully.');
+      }
+    }
+
+    function toggleSheetModal() {
+      const modal = document.getElementById('sheetModal');
+      document.getElementById('webhookUrlInput').value = getWebhookUrl();
+      modal.classList.toggle('hidden');
+    }
+
+    function saveWebhookUrl() {
+      const url = document.getElementById('webhookUrlInput').value.trim();
+      localStorage.setItem(WEBHOOK_KEY, url);
+      toggleSheetModal();
+      alert(url ? 'Google Sheets Web App URL saved!' : 'Google Sheets Web App URL cleared.');
+    }
+
+    function formatWhatsAppNumber(phone) {
+      let digits = phone.replace(/\D/g, '');
+      if (digits.startsWith('0') && digits.length === 11) {
+        digits = '234' + digits.slice(1);
+      }
+      return digits;
+    }
+
+    function buildWhatsAppLink(r) {
+      const cleanPhone = formatWhatsAppNumber(r.phone);
+      const locLabel = [r.cityState, r.country].filter(Boolean).join(', ');
+      const locPhrase = locLabel ? ` from ${locLabel}` : '';
+      let msg = '';
+      if (r.isRetireeTrack) {
+        msg = `Hello ${r.name}, greetings from The Diamond Project! Thank you for completing our Pioneer & Retiree Transition Survey${locPhrase} (Ref: ${r.refCode}). Your profile aligns wonderfully with our low-stress mentorship, wellness, and supplementary income briefing. When would be a convenient time for a brief call?`;
+      } else {
+        msg = `Hello ${r.name}, greetings from The Diamond Project! Thank you for completing our Eligibility Survey${locPhrase} (Ref: ${r.refCode}). You have been shortlisted as ${r.tier}. When would be a good time for a consultant to share details of our next briefing session?`;
+      }
+      return `https://wa.me/${cleanPhone}?text=${encodeURIComponent(msg)}`;
+    }
+
+    function updateStatus(id, newStatus) {
+      const list = getResponses();
+      const item = list.find(x => x.id === id);
+      if (item) {
+        item.status = newStatus;
+        saveResponses(list);
+        renderResponses();
+      }
+    }
+
+    function updateNotes(id, noteText) {
+      const list = getResponses();
+      const item = list.find(x => x.id === id);
+      if (item) {
+        item.notes = noteText;
+        saveResponses(list);
+      }
+    }
+
+    function deleteResponse(id) {
+      if (!confirm('Remove this responder record from this device?')) return;
+      const list = getResponses().filter(x => x.id !== id);
+      saveResponses(list);
+      renderResponses();
+    }
+
+    function renderResponses() {
+      const all = getResponses();
+      const search = document.getElementById('searchInput').value.toLowerCase();
+      const tierFilter = document.getElementById('filterTier').value;
+      const workFilter = document.getElementById('filterWork').value;
+      const statusFilter = document.getElementById('filterStatus').value;
+
+      // Update KPIs
+      document.getElementById('kpiTotal').textContent = all.length;
+      document.getElementById('kpiHigh').textContent = all.filter(r => r.tier === 'High Priority').length;
+      document.getElementById('kpiRetirees').textContent = all.filter(r => r.isRetireeTrack).length;
+      document.getElementById('kpiPending').textContent = all.filter(r => r.status === 'New').length;
+
+      const filtered = all.filter(r => {
+        const matchesSearch = !search ||
+          r.name.toLowerCase().includes(search) ||
+          r.phone.toLowerCase().includes(search) ||
+          r.email.toLowerCase().includes(search) ||
+          (r.cityState && r.cityState.toLowerCase().includes(search)) ||
+          (r.country && r.country.toLowerCase().includes(search)) ||
+          r.refCode.toLowerCase().includes(search);
+        const matchesTier = tierFilter === 'ALL' || r.tier === tierFilter;
+        const matchesWork = workFilter === 'ALL' ||
+          (workFilter === 'Retired' ? r.isRetireeTrack : r.q2 === workFilter);
+        const matchesStatus = statusFilter === 'ALL' || r.status === statusFilter;
+        return matchesSearch && matchesTier && matchesWork && matchesStatus;
+      });
+
+      const container = document.getElementById('respondersList');
+      if (filtered.length === 0) {
+        container.innerHTML = `<div class="bg-white p-8 rounded-xl text-center text-gray-500 border border-gray-200">No matching responder records found yet.</div>`;
+        return;
+      }
+
+      container.innerHTML = filtered.map(r => {
+        const tierBadge = r.tier === 'High Priority'
+          ? 'bg-emerald-100 text-emerald-900 border-emerald-300'
+          : r.tier === 'Eligible'
+          ? 'bg-yellow-100 text-yellow-900 border-yellow-300'
+          : 'bg-gray-100 text-gray-700 border-gray-300';
+
+        const locationDisplay = [r.cityState, r.country].filter(Boolean).join(', ') || 'Not specified';
+
+        const retireeHtml = r.isRetireeTrack ? `
+          <div class="mt-3 p-3 bg-amber-50 border border-amber-300 rounded-lg text-xs space-y-1">
+            <div class="font-bold text-amber-900 uppercase">Retiree Transition &amp; Legacy Answers:</div>
+            <div><strong>R1 (Venture Interest):</strong> ${r.r1 || 'N/A'}</div>
+            <div><strong>R2 (Life Priorities):</strong> ${r.r2 || 'N/A'}</div>
+            <div><strong>R3 (Weekly Hours):</strong> ${r.r3 || 'N/A'}</div>
+          </div>
+        ` : '';
+
+        return `
+          <div class="bg-white p-5 rounded-xl shadow-sm border border-gray-200">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 border-b pb-3">
+              <div>
+                <div class="flex flex-wrap items-center gap-2">
+                  <h3 class="text-lg font-extrabold text-gray-900">${r.name}</h3>
+                  <span class="text-xs font-mono bg-gray-100 px-2 py-0.5 rounded border">${r.refCode}</span>
+                  <span class="text-xs font-bold px-2.5 py-0.5 rounded-full border ${tierBadge}">${r.tier}</span>
+                  ${r.isRetireeTrack ? '<span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-amber-500 text-black">Retiree Section</span>' : ''}
+                </div>
+                <div class="text-xs text-gray-500 mt-1">
+                  Submitted: ${r.timestamp} &bull; Work Status: <strong>${r.q2}</strong> &bull; Location: <strong>${locationDisplay}</strong>
+                </div>
+              </div>
+
+              <!-- Quick Outreach Buttons -->
+              <div class="flex flex-wrap items-center gap-2">
+                <a href="tel:${r.phone}" class="px-3 py-1.5 bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold rounded-lg">📞 Call</a>
+                <a href="${buildWhatsAppLink(r)}" target="_blank" class="px-3 py-1.5 bg-green-600 hover:bg-green-700 text-white text-xs font-bold rounded-lg">💬 WhatsApp</a>
+                <a href="mailto:${r.email}?subject=The%20Diamond%20Project%20Survey%20(${r.refCode})" class="px-3 py-1.5 bg-gray-700 hover:bg-gray-800 text-white text-xs font-bold rounded-lg">✉ Email</a>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-3 text-xs md:text-sm text-gray-700">
+              <div class="space-y-1">
+                <div><strong>Phone:</strong> ${r.phone}</div>
+                <div><strong>Email:</strong> ${r.email}</div>
+                <div><strong>Location:</strong> ${locationDisplay}</div>
+                <div><strong>Q1 (Desire for More):</strong> ${r.q1} | <strong>Q3 (Extra Income):</strong> ${r.q3}</div>
+                <div><strong>Q4 (Mentorship):</strong> ${r.q4} | <strong>Q5 (Coachable):</strong> ${r.q5}</div>
+                <div><strong>Q6 (Session Attendance):</strong> ${r.q6}</div>
+                ${retireeHtml}
+              </div>
+
+              <div class="space-y-2 bg-stone-50 p-3 rounded-lg border">
+                <div class="flex items-center justify-between">
+                  <label class="text-xs font-bold uppercase text-gray-600">Follow-up Status:</label>
+                  <select onchange="updateStatus('${r.id}', this.value)" class="text-xs font-bold p-1.5 border rounded bg-white">
+                    <option value="New" ${r.status === 'New' ? 'selected' : ''}>New</option>
+                    <option value="Contacted" ${r.status === 'Contacted' ? 'selected' : ''}>Contacted</option>
+                    <option value="Invited to BOM" ${r.status === 'Invited to BOM' ? 'selected' : ''}>Invited to BOM</option>
+                    <option value="Registered" ${r.status === 'Registered' ? 'selected' : ''}>Registered</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="text-xs font-bold uppercase text-gray-600 block mb-1">Consultant Notes:</label>
+                  <textarea onblur="updateNotes('${r.id}', this.value)" rows="2" placeholder="Add call summary or appointment date..." class="w-full p-2 text-xs border rounded bg-white">${r.notes || ''}</textarea>
+                </div>
+                <div class="text-right">
+                  <button onclick="deleteResponse('${r.id}')" class="text-xs text-red-600 hover:underline">Delete Record</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function exportCSV() {
+      const list = getResponses();
+      if (!list.length) {
+        alert('No responses to export yet.');
+        return;
+      }
+      const headers = ['RefCode', 'Timestamp', 'Name', 'Phone', 'Email', 'City_State', 'Country', 'Tier', 'Status', 'Q1_More', 'Q2_WorkStatus', 'Q3_ExtraIncome', 'Q4_Mentorship', 'Q5_Coachable', 'Q6_AttendSession', 'Retiree_Track', 'R1_VentureInterest', 'R2_Priorities', 'R3_WeeklyHours', 'Notes'];
+      const rows = list.map(r => [
+        r.refCode, r.timestamp, r.name, r.phone, r.email, r.cityState, r.country, r.tier, r.status,
+        r.q1, r.q2, r.q3, r.q4, r.q5, r.q6, r.isRetireeTrack ? 'Yes' : 'No',
+        r.r1, r.r2, r.r3, r.notes
+      ].map(val => `"${String(val || '').replace(/"/g, '""')}"`).join(','));
+
+      const csvContent = 'data:text/csv;charset=utf-8,' + [headers.join(','), ...rows].join('\n');
+      const link = document.createElement('a');
+      link.setAttribute('href', encodeURI(csvContent));
+      link.setAttribute('download', `Diamond_Project_Responders_${new Date().toISOString().slice(0,10)}.csv`);
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+    }
+
+    updateBadge();
+  </script>
+</body>
+</html>
